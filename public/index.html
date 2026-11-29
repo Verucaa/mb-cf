@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17XXI - Streaming Film</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- HLS.js untuk memutar stream m3u8 -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+    <header class="glass-header">
+        <h1>17<span>XXI</span></h1>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Cari film..." onkeypress="if(event.key==='Enter') searchMovie()">
+            <button onclick="searchMovie()">🔍</button>
+        </div>
+    </header>
+
+    <main id="app">
+        <div id="loader" class="loader">Memuat film...</div>
+        <div id="movieGrid" class="movie-grid"></div>
+    </main>
+
+    <!-- Modal Player -->
+    <div id="playerModal" class="modal hidden">
+        <div class="modal-content glass">
+            <button class="close-btn" onclick="closePlayer()">×</button>
+            <h2 id="movieTitle"></h2>
+            <div class="video-container">
+                <video id="videoPlayer" controls></video>
+            </div>
+            <div id="serverList" class="server-list"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
